@@ -33,5 +33,5 @@ Predictive-ML is a standardized machine learning data pipeline designed for clas
 ##  Running the Project
 
 ### Prerequisites
-- Python 3.8+ installed
+
 
