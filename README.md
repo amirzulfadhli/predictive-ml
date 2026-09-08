@@ -1,37 +1,171 @@
+# Predictive-ML
 
-# 🧠 Predictive-ML — Probability & Analytics Engine
+A small machine-learning project for learning how predictive classification systems are built, evaluated, saved, and reused.
 
-##  Intro
-Predictive-ML is a standardized machine learning data pipeline designed for classification and probabilistic analysis. It automates dataset ingestion, feature engineering, and statistical evaluations, giving developers a structured playground for building and testing predictive models.
+Predictive-ML focuses on building the complete pipeline rather than only training a model inside a notebook.
 
-##  Technologies I Used
-- **Language:** Python 3.x
-- **Core ML & Data Libraries:** NumPy, Pandas, Scikit-Learn
-- **Visualization:** Matplotlib, Seaborn
+## Current Status
 
-##  Features
-- **Standardized Pipeline:** Pre-built modular structure for dataset loading, cleaning, model training, and evaluation.
-- **Automated Feature Engineering:** Automated handling of missing values, categorical encoding, and feature scaling.
-- **Precision Tracking:** Comprehensive output metrics including precision, recall, confusion matrices, and ROC curves.
+**Baseline classification pipeline implemented / learning project.**
 
-##  The Process
-1. **Data Ingestion:** Developed flexible Pandas loaders capable of taking raw CSVs and handling missing data safely.
-2. **Preprocessing Pipeline:** Designed reusable transformers for feature normalization and encoding using Scikit-Learn tools.
-3. **Model Selection:** Implemented multiple baseline algorithms (Logistic Regression, Random Forest) to compare performance.
-4. **Evaluation Engine:** Formatted automatic metric logging to quickly assess model reliability and probability distributions.
+The initial version uses Scikit-learn's Breast Cancer Wisconsin dataset and Logistic Regression.
 
-##  What I Learned
-- Deepened understanding of data leakage prevention during train-test splitting and feature scaling.
-- Learned how to properly interpret ROC-AUC curves and precision-recall trade-offs instead of relying solely on baseline accuracy.
-- Gained experience structuring machine learning projects cleanly into production-ready Python modules.
+The project is intended for machine-learning education and experimentation. It is not intended for medical diagnosis or clinical use.
 
-##  How It Could Be Improved
-- **Hyperparameter Tuning:** Integrate automated grid search or Optuna pipelines for hyperparameter optimization.
-- **API Endpoint:** Wrap the trained model in a lightweight FastAPI application for real-time inference requests.
-- **Model Drift Monitoring:** Implement tracking metrics to monitor performance decay over dynamic incoming datasets.
+## What It Does
 
-##  Running the Project
+The current pipeline:
 
-### Prerequisites
+* Loads a real classification dataset
+* Separates features and target labels
+* Creates reproducible training and test sets
+* Preserves class distribution through stratified splitting
+* Standardizes numerical features
+* Trains a Logistic Regression classifier
+* Generates class predictions and probabilities
+* Calculates multiple evaluation metrics
+* Saves the trained pipeline for later inference
+* Reloads the saved model for prediction
 
+## Technology
 
+* Python
+* NumPy
+* Pandas
+* Scikit-learn
+* Joblib
+
+## Repository Structure
+
+```text
+predictive-ml/
+├── README.md
+├── requirements.txt
+├── data/
+│   └── README.md
+├── src/
+│   ├── train.py
+│   └── predict.py
+├── models/
+│   └── .gitkeep
+└── docs/
+    └── methodology.md
+```
+
+## Machine-Learning Pipeline
+
+```text
+Dataset
+   ↓
+Train/Test Split
+   ↓
+StandardScaler
+   ↓
+Logistic Regression
+   ↓
+Prediction Probabilities
+   ↓
+Evaluation
+   ↓
+Saved Model
+```
+
+## Setup
+
+Clone the repository and create a Python environment.
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Train the Model
+
+Run:
+
+```bash
+python src/train.py
+```
+
+The script trains the model, evaluates it on the held-out test data, and saves the resulting pipeline to:
+
+```text
+models/predictive_model.joblib
+```
+
+## Run a Prediction
+
+After training:
+
+```bash
+python src/predict.py
+```
+
+The prediction script reloads the persisted pipeline and performs inference on a sample from the dataset.
+
+## Evaluation
+
+The baseline currently reports:
+
+* Accuracy
+* Precision
+* Recall
+* F1-score
+* Confusion matrix
+* ROC-AUC
+
+The goal is to evaluate models using several metrics instead of relying only on accuracy.
+
+## Why a Pipeline?
+
+Feature scaling and the classifier are stored in one Scikit-learn `Pipeline`.
+
+This ensures that the same preprocessing used during training is automatically applied when making predictions.
+
+It also reduces the risk of accidentally fitting preprocessing steps on test data.
+
+## What I Am Learning
+
+This project is being developed to understand:
+
+* Supervised machine learning
+* Classification
+* Feature preprocessing
+* Train/test splitting
+* Data leakage
+* Model evaluation
+* Probability-based predictions
+* Model persistence
+* Reproducible ML workflows
+
+## Roadmap
+
+The project will gradually expand through increasingly advanced experiments:
+
+1. Logistic Regression baseline
+2. Random Forest comparison
+3. Cross-validation
+4. Hyperparameter tuning
+5. Visualization of ROC and precision-recall curves
+6. Feature analysis
+7. Custom dataset support
+8. Automated tests
+9. Prediction CLI
+10. Optional inference API
+
+The intention is to understand each stage before adding additional complexity.
+
+## Documentation
+
+See [`docs/methodology.md`](docs/methodology.md) for details about the current experiment design.
